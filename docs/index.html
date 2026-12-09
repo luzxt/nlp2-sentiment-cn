@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>情感分析工作台 · 浏览器版</title>
-<meta name="description" content="中文电商评论情感分析：字符级 TextCNN 在浏览器里直接推理，无需服务器。">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="中文电商评论情感分析工作台：语料清单、发布权重、训练记录、逐字归因，模型在浏览器里直接推理。">
+<link rel="stylesheet" href="wb.css">
 </head>
 <body>
-<div class="wrap">
+<div class="page">
+
   <header class="top">
-    <div>
+    <div class="top-main">
       <span class="tag">课程项目 · 中文电商评论</span>
       <h1>情感分析工作台</h1>
-      <p class="lede">输入一句评论，模型在这个页面里当场给出判断。整页只有静态文件，打开即用，不需要装任何东西。</p>
+      <p class="lede">输入一句话，模型在这个页面里当场给出判断，并标出它依据的是哪几个字。整页只有静态文件，打开即用。</p>
     </div>
     <div class="top-links">
       <a class="ghost" href="https://github.com/luzxt/nlp2-sentiment-cn">仓库源码</a>
@@ -21,50 +22,149 @@
     </div>
   </header>
 
-  <main class="grid">
-    <section class="card">
-      <h2>输入一条评论</h2>
-      <p class="hint">中文，一句话或一小段都行，最多读 256 个字。</p>
-      <label for="text" class="small" style="display:block;margin-bottom:8px">评论内容</label>
-      <textarea id="text" placeholder="例如：包装很严实，物流也快，就是容量比想象中小一点"></textarea>
-      <div class="row">
-        <button class="primary" id="judge" type="button">判断</button>
-        <button class="secondary" id="clear" type="button">清空</button>
-      </div>
-      <p class="meta">按 Ctrl+Enter 也能判断。<span id="timing" class="loading">正在加载模型…</span></p>
-      <h2 style="margin-top:26px;font-size:17px">没有想法？点一个试试</h2>
-      <div class="chips" id="examples"></div>
-    </section>
+  <div class="app">
+    <aside class="nav">
+      <div class="nav-brand">情感分析工作台</div>
+      <button class="nav-btn" data-panel="0" type="button"><b>数据管理</b><i>语料、切分与清单</i></button>
+      <button class="nav-btn" data-panel="1" type="button"><b>模型配置</b><i>网络、词表与超参</i></button>
+      <button class="nav-btn" data-panel="2" type="button"><b>本机完整训练</b><i>一键配置与启动</i></button>
+      <button class="nav-btn" data-panel="3" type="button"><b>模型管理</b><i>发布权重的出处</i></button>
+      <button class="nav-btn" data-panel="4" type="button"><b>结果评估</b><i>训练记录与对比</i></button>
+      <button class="nav-btn" data-panel="5" type="button"><b>推理预测</b><i>一条评论或一批</i></button>
+      <div class="nav-foot">离线运行 · 不联网</div>
+    </aside>
 
-    <section class="card">
-      <h2>判断结果</h2>
-      <p class="hint">红黄绿刻度上的指针，越靠右越像好评。</p>
-      <div id="result"></div>
-    </section>
-  </main>
+    <main class="panels">
 
-  <footer class="below">
-    <section class="card">
-      <h2>这个页面用的是什么模型</h2>
-      <p class="hint">字符级 TextCNN：单字进、卷积抽特征、全连接出两类的概率。</p>
-      <dl class="kv">
-        <dt>结构</dt><dd>Embedding(128) → Conv1d(k=3/4/5, 100 个卷积核) → 全局最大池化 → 全连接</dd>
-        <dt>参数量</dt><dd>661,254</dd>
-        <dt>词表</dt><dd>3,959 个字（含标点与空格）</dd>
-        <dt>训练数据</dt><dd>10 类商品评论 50,026 条</dd>
-        <dt>测试集</dt><dd>6,254 条 · 准确率 0.9258 · 综合 F1 0.9258</dd>
-      </dl>
-      <p class="note">权重与词表从训练好的 PyTorch 检查点导出，推理用纯 JavaScript 重写，数值与 PyTorch 对齐到小数点后 4 位。</p>
-    </section>
-    <section class="card">
-      <h2>为什么是静态页面</h2>
-      <p class="hint">这样别人点开链接就能用，不用装 Python、不用起服务。</p>
-      <p class="note">
-        GitHub Pages 只能放静态文件，跑不了 Python 服务，所以完整的工作台（数据管理、模型配置、本机训练、模型管理、结果评估）留在仓库里，
-        用 <code>python app.py</code> 在本机打开。这个页面是它的“只读试用版”：模型权重的 2.6 MB 一次性下载，之后每条判断都在你自己的浏览器里算完，不联网、不上传评论。
-      </p>
-      <p class="note">局限：这里用的是字符级模型（测试准确率 0.9258），主线词级 BiLSTM+注意力是 0.9346；两者判断相近，但阈值附近会有出入。</p>
-    </section>
+      <section class="panel" id="panel-0">
+        <div class="ph"><h2>数据管理</h2><p>课程语料已切分并冻结：训练 50,026 条、验证 6,254 条、测试 6,254 条，另有跨域测试两份。</p></div>
+        <div class="card">
+          <div class="cap">已发布的数据文件</div>
+          <div class="tbl-wrap"><table class="tbl" id="files-table"></table></div>
+          <p class="note">指纹是文件内容的缩写；十份文件的行数与指纹都能在仓库的 <code>data/MANIFEST.json</code> 里逐项核对。</p>
+        </div>
+        <div class="card">
+          <div class="cap">切分与长度</div>
+          <div class="tbl-wrap"><table class="tbl" id="splits-table"></table></div>
+          <p class="note" id="splits-note"></p>
+        </div>
+        <div class="card">
+          <div class="cap">切分是干净的</div>
+          <div class="tbl-wrap"><table class="tbl" id="checks-table"></table></div>
+          <p class="note">两两重复率都为 0：同一条评论不会同时出现在训练和测试里。</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-1">
+        <div class="ph"><h2>模型配置</h2><p>选网络、词表与超参，先看参数量，再决定要不要真的开训。</p></div>
+        <div class="card">
+          <div class="cap">发布版本的配置</div>
+          <div class="grid4">
+            <div class="field"><label>网络结构</label><div class="ro">双向 LSTM + 词向量</div></div>
+            <div class="field"><label>词表</label><div class="ro">词级（21,742 词）</div></div>
+            <div class="field"><label>向量维度</label><div class="ro">100</div></div>
+            <div class="field"><label>最大长度</label><div class="ro">256</div></div>
+            <div class="field"><label>批大小</label><div class="ro">64</div></div>
+            <div class="field"><label>学习率</label><div class="ro">0.001</div></div>
+            <div class="field"><label>训练轮数</label><div class="ro">15（第 2 轮最好）</div></div>
+            <div class="field"><label>随机种子</label><div class="ro">42</div></div>
+          </div>
+          <p class="note">输出词表 21,742、嵌入 100 维、隐藏 256、双向拼接 512 维，合计 2,410,746 个参数。</p>
+        </div>
+        <div class="card">
+          <div class="cap">在线版为什么不能训练</div>
+          <p class="note">训练要写文件、跑 PyTorch、占用显卡，这些都在你自己的电脑上完成。GitHub Pages 只托管静态文件，所以这一页只展示发布版本的配置，改参数和开训要在本机：</p>
+          <pre class="cmd">python app.py</pre>
+          <p class="note">打开后左侧就是同一套工作台：数据管理、模型配置、本机完整训练、模型管理、结果评估、推理预测。</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2">
+        <div class="ph"><h2>本机完整训练</h2><p>在这台机器上真跑一次训练；日志实时刷新，结束后自动读回测试指标。</p></div>
+        <div class="card">
+          <div class="row">
+            <button class="primary" type="button" disabled>开始训练</button>
+            <button class="secondary" type="button" disabled>停止</button>
+            <span class="pill">在线版不可用</span>
+          </div>
+          <p class="note">这一页在在线版里是空的：没有 Python 进程就没有训练。真实的训练页会长这样——选配置、点开始、日志一秒钟刷新一行、跑完自动把测试指标读回来。</p>
+          <p class="note">在本机跑一条完整流程（约 1 分钟）：</p>
+          <pre class="cmd">python app.py</pre>
+          <p class="note">已经训练好的 20 次记录在「结果评估」里，随时能点开看逐轮数字。</p>
+        </div>
+        <div class="card">
+          <div class="cap">发布版本是怎么训出来的</div>
+          <div class="tbl-wrap"><table class="tbl" id="epoch-table"></table></div>
+          <p class="note" id="epoch-note"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3">
+        <div class="ph"><h2>模型管理</h2><p>两个发布权重都有出处、指纹和并列的测试成绩。</p></div>
+        <div class="card">
+          <div class="cap">已发布的权重</div>
+          <div class="tbl-wrap"><table class="tbl" id="weights-table"></table></div>
+        </div>
+        <div class="two">
+          <div class="card" id="w-detail-0"></div>
+          <div class="card" id="w-detail-1"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4">
+        <div class="ph"><h2>结果评估</h2><p>20 次训练记录都在这里：单次详情、逐轮数字、横向对比表。</p></div>
+        <div class="card">
+          <div class="cap">主线那一次：测试集成绩</div>
+          <div class="tbl-wrap"><table class="tbl" id="test-table"></table></div>
+          <div class="sub">混淆矩阵（行是真实，列是判断）</div>
+          <div class="tbl-wrap"><table class="tbl" id="cm-table"></table></div>
+        </div>
+        <div class="card">
+          <div class="cap">所有训练横向对比</div>
+          <div class="tbl-wrap"><table class="tbl" id="compare-table"></table></div>
+          <p class="note">主线模型测试 0.9346，TF-IDF 基线 0.9360，两者相差 0.14 个百分点——配对检验 p=0.62，统计上分不出高下。</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5">
+        <div class="ph"><h2>推理预测</h2><p>工作台的正事：一条评论，或者一整批。</p></div>
+        <div class="two">
+        <div class="card">
+          <div class="cap">输入一条评论</div>
+          <textarea id="text" rows="5" placeholder="例如：包装很严实，物流也快，就是容量比想象中小一点"></textarea>
+          <div class="row">
+            <button class="primary" id="judge" type="button">判断</button>
+            <button class="secondary" id="clear" type="button">清空</button>
+          </div>
+          <p class="note">按 Ctrl+Enter 也能判断。<span id="timing" class="loading">正在加载模型…</span></p>
+          <div class="sub">没有想法？点一个试试</div>
+          <div class="chips" id="examples"></div>
+        </div>
+        <div class="card">
+          <div class="cap">判断结果</div>
+          <p class="note">红黄绿刻度上的指针，越靠右越像好评。</p>
+          <div id="result"></div>
+        </div>
+        </div>
+        <div class="card">
+          <div class="cap">把一批评论一起判断</div>
+          <textarea id="batch-text" rows="6" placeholder="每行粘贴一条评论，例如：&#10;质量很好，物流很快&#10;用两天就坏了，再也不买"></textarea>
+          <div class="row">
+            <button class="primary" id="batch-run" type="button">开始判断</button>
+            <button class="secondary" id="batch-clear" type="button">清空</button>
+            <button class="secondary" id="batch-dl" type="button" disabled>下载结果（CSV）</button>
+          </div>
+          <p class="note" id="batch-note">一次最多 500 条；全部在你的浏览器里算，不联网。</p>
+          <div id="batch-out"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    <p>在线版是「只读试用版」：模型权重 2.6 MB 一次性下载，之后每条判断都在你自己的浏览器里算完，评论不上传。</p>
+    <p>这里跑的是字符级 TextCNN（测试 0.9258），主线词级 BiLSTM + 注意力是 0.9346；两者判断相近，阈值附近会有出入。</p>
   </footer>
 </div>
 <script src="app.js"></script>

@@ -1,0 +1,516 @@
+{
+ "generated": "2026-12-09",
+ "source": "docs/data/bundle.json from published artifacts",
+ "files": [
+  {
+   "name": "split_train.csv",
+   "role": "训练集",
+   "rows": 50026,
+   "size": "8.3 MB",
+   "bytes": 8672406,
+   "sha": "68f9d3808952"
+  },
+  {
+   "name": "split_dev.csv",
+   "role": "验证集（选模型）",
+   "rows": 6254,
+   "size": "1.0 MB",
+   "bytes": 1089587,
+   "sha": "52cfaa56b9c7"
+  },
+  {
+   "name": "split_test.csv",
+   "role": "测试集",
+   "rows": 6254,
+   "size": "1.0 MB",
+   "bytes": 1079762,
+   "sha": "d356cbb003cf"
+  },
+  {
+   "name": "cross_heldout_waimai.csv",
+   "role": "跨域测试",
+   "rows": 11907,
+   "size": "954.8 KB",
+   "bytes": 977730,
+   "sha": "466d6e747a4b"
+  },
+  {
+   "name": "cross_heldout_chsenticorp.csv",
+   "role": "近域测试（已去重）",
+   "rows": 2261,
+   "size": "901.5 KB",
+   "bytes": 923163,
+   "sha": "f6dcf29a2050"
+  },
+  {
+   "name": "vocab_char.json",
+   "role": "字级词表",
+   "rows": null,
+   "size": "49.8 KB",
+   "bytes": 51028,
+   "sha": "fe5f4317b3f5"
+  },
+  {
+   "name": "vocab_word.json",
+   "role": "词级词表（jieba，词频≥3）",
+   "rows": null,
+   "size": "418.4 KB",
+   "bytes": 428431,
+   "sha": "06c983cfc4ca"
+  },
+  {
+   "name": "vocab_word_jd.json",
+   "role": "京东三类任务词表",
+   "rows": null,
+   "size": "405.3 KB",
+   "bytes": 415017,
+   "sha": "e2cf364f30a7"
+  },
+  {
+   "name": "w2v_100d.txt",
+   "role": "词向量 100 维（长度≥2）",
+   "rows": null,
+   "size": "18.3 MB",
+   "bytes": 19168466,
+   "sha": "9f89758b1784"
+  },
+  {
+   "name": "stats.json",
+   "role": "清洗、去重与切分统计",
+   "rows": null,
+   "size": "12.1 KB",
+   "bytes": 12340,
+   "sha": "36eadbc17c4a"
+  }
+ ],
+ "splits": [
+  {
+   "name": "训练集",
+   "rows": 50026,
+   "neg": 24748,
+   "pos": 25278,
+   "p50": 34,
+   "p90": 130,
+   "max": 2876,
+   "trunc": "2.13%"
+  },
+  {
+   "name": "验证集",
+   "rows": 6254,
+   "neg": 3094,
+   "pos": 3160,
+   "p50": 35,
+   "p90": 132,
+   "max": 1359,
+   "trunc": "2.16%"
+  },
+  {
+   "name": "测试集",
+   "rows": 6254,
+   "neg": 3094,
+   "pos": 3160,
+   "p50": 34,
+   "p90": 134,
+   "max": 1916,
+   "trunc": "1.90%"
+  }
+ ],
+ "datasets": [
+  {
+   "name": "十类商品评论（主线）",
+   "raw": 62774,
+   "kept": 62534,
+   "dup": 237,
+   "tpl": 2,
+   "null": 1
+  },
+  {
+   "name": "酒店评论（近域）",
+   "raw": 7766,
+   "kept": null,
+   "dup": 0,
+   "tpl": 0,
+   "null": 1
+  },
+  {
+   "name": "外卖评论（跨域）",
+   "raw": 11987,
+   "kept": null,
+   "dup": 0,
+   "tpl": 0,
+   "null": 0
+  },
+  {
+   "name": "京东评论（三类拓展）",
+   "raw": 70000,
+   "kept": 69406,
+   "dup": 593,
+   "tpl": 0,
+   "null": 0
+  }
+ ],
+ "checks": {
+  "train_dev": 0,
+  "train_test": 0,
+  "dev_test": 0
+ },
+ "weights": [
+  {
+   "id": "sentiment_bilstm",
+   "file": "sentiment_bilstm.pt",
+   "arch": "bilstm",
+   "params": 2410746,
+   "acc": 0.9346,
+   "f1": 0.9346,
+   "dev": 0.9397,
+   "n": 6254,
+   "attn": false,
+   "vocab": 21742,
+   "dim": 100,
+   "max_len": 256,
+   "run": "runs/word_bilstm_w2v_s42",
+   "bytes": "9.2 MB",
+   "sha": "256465a56ea56c63"
+  },
+  {
+   "id": "sentiment_bilstm_attn",
+   "file": "sentiment_bilstm_attn.pt",
+   "arch": "bilstm",
+   "params": 2411003,
+   "acc": 0.9304,
+   "f1": 0.9304,
+   "dev": 0.9392,
+   "n": 6254,
+   "attn": true,
+   "vocab": 21742,
+   "dim": 100,
+   "max_len": 256,
+   "run": "runs/bilstm_attn_s42",
+   "bytes": "9.2 MB",
+   "sha": "6e3d380e2dd986e3"
+  }
+ ],
+ "compare": [
+  {
+   "run": "word_cnn_rand",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.9392,
+   "test": 0.929,
+   "acc": 0.929,
+   "params": 2937478,
+   "sec": 46.7,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_w2v",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "42",
+   "best": "3",
+   "dev": 0.9392,
+   "test": 0.9332,
+   "acc": 0.9332,
+   "params": 2295102,
+   "sec": 51.5,
+   "dataset": "main"
+  },
+  {
+   "run": "word_bilstm_w2v",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.9397,
+   "test": 0.9346,
+   "acc": 0.9346,
+   "params": 2410746,
+   "sec": 48.7,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_rand_s42",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.9392,
+   "test": 0.929,
+   "acc": 0.929,
+   "params": 2937478,
+   "sec": 44.7,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_w2v_s42",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "42",
+   "best": "3",
+   "dev": 0.9392,
+   "test": 0.9332,
+   "acc": 0.9332,
+   "params": 2295102,
+   "sec": 49.6,
+   "dataset": "main"
+  },
+  {
+   "run": "word_bilstm_w2v_s42",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.9397,
+   "test": 0.9346,
+   "acc": 0.9346,
+   "params": 2410746,
+   "sec": 47.6,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_rand_s43",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "43",
+   "best": "2",
+   "dev": 0.9346,
+   "test": 0.9279,
+   "acc": 0.9279,
+   "params": 2937478,
+   "sec": 43.9,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_w2v_s43",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "43",
+   "best": "2",
+   "dev": 0.9373,
+   "test": 0.9324,
+   "acc": 0.9324,
+   "params": 2295102,
+   "sec": 44.8,
+   "dataset": "main"
+  },
+  {
+   "run": "word_bilstm_w2v_s43",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "43",
+   "best": "2",
+   "dev": 0.9416,
+   "test": 0.9325,
+   "acc": 0.9325,
+   "params": 2410746,
+   "sec": 48.0,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_rand_s44",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "44",
+   "best": "1",
+   "dev": 0.9372,
+   "test": 0.9234,
+   "acc": 0.9234,
+   "params": 2937478,
+   "sec": 40.4,
+   "dataset": "main"
+  },
+  {
+   "run": "word_cnn_w2v_s44",
+   "model": "textcnn",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "44",
+   "best": "2",
+   "dev": 0.9372,
+   "test": 0.933,
+   "acc": 0.933,
+   "params": 2295102,
+   "sec": 45.2,
+   "dataset": "main"
+  },
+  {
+   "run": "word_bilstm_w2v_s44",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "44",
+   "best": "3",
+   "dev": 0.9394,
+   "test": 0.9325,
+   "acc": 0.9325,
+   "params": 2410746,
+   "sec": 54.1,
+   "dataset": "main"
+  },
+  {
+   "run": "jd_bilstm_3c",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.582,
+   "test": 0.5895,
+   "acc": 0.8412,
+   "params": 2955907,
+   "sec": 47.6,
+   "dataset": "jd_3class"
+  },
+  {
+   "run": "bilstm_attn_s42",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "42",
+   "best": "3",
+   "dev": 0.9392,
+   "test": 0.9304,
+   "acc": 0.9304,
+   "params": 2411003,
+   "sec": 62.5,
+   "dataset": "main"
+  },
+  {
+   "run": "bilstm_attn_s43",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "w2v_100d.txt",
+   "seed": "43",
+   "best": "2",
+   "dev": 0.9381,
+   "test": 0.9367,
+   "acc": 0.9367,
+   "params": 2411003,
+   "sec": 154.0,
+   "dataset": "main"
+  },
+  {
+   "run": "jd_bilstm_3c_weighted",
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "none",
+   "seed": "42",
+   "best": "2",
+   "dev": 0.5874,
+   "test": 0.5832,
+   "acc": 0.7545,
+   "params": 2955907,
+   "sec": 49.7,
+   "dataset": "jd_3class_weighted"
+  }
+ ],
+ "main_run": {
+  "name": "word_bilstm_w2v_s42",
+  "test": {
+   "run_name": "word_bilstm_w2v_s42",
+   "model": "bilstm",
+   "best_epoch": 2,
+   "dev_macro_f1": 0.9397,
+   "acc": 0.9346,
+   "macro_f1": 0.9346,
+   "n": 6254,
+   "per_class": {
+    "0": {
+     "precision": 0.9318,
+     "recall": 0.9363,
+     "f1": 0.9341,
+     "support": 3094
+    },
+    "1": {
+     "precision": 0.9374,
+     "recall": 0.9329,
+     "f1": 0.9351,
+     "support": 3160
+    }
+   },
+   "confusion_matrix": [
+    [
+     2897,
+     197
+    ],
+    [
+     212,
+     2948
+    ]
+   ],
+   "label_names": [
+    "neg",
+    "pos"
+   ]
+  },
+  "config": {
+   "model": "bilstm",
+   "vocab": "word",
+   "pretrained": "data\\processed\\w2v_100d.txt",
+   "embed_dim": null,
+   "hidden_dim": null,
+   "num_classes": null,
+   "max_len": 256,
+   "batch_size": 64,
+   "lr": 0.001,
+   "epochs": 15,
+   "seed": 42,
+   "weight_decay": 0.0001,
+   "attention": null
+  },
+  "epochs": [
+   {
+    "epoch": 1,
+    "loss": 0.2463,
+    "dev_acc": 0.9285,
+    "dev_f1": 0.9284,
+    "sec": 7.2,
+    "best": true
+   },
+   {
+    "epoch": 2,
+    "loss": 0.1734,
+    "dev_acc": 0.9397,
+    "dev_f1": 0.9397,
+    "sec": 6.3,
+    "best": true
+   },
+   {
+    "epoch": 3,
+    "loss": 0.144,
+    "dev_acc": 0.921,
+    "dev_f1": 0.9208,
+    "sec": 6.4,
+    "best": false
+   },
+   {
+    "epoch": 4,
+    "loss": 0.1163,
+    "dev_acc": 0.9394,
+    "dev_f1": 0.9394,
+    "sec": 6.3,
+    "best": false
+   },
+   {
+    "epoch": 5,
+    "loss": 0.0976,
+    "dev_acc": 0.937,
+    "dev_f1": 0.937,
+    "sec": 6.4,
+    "best": false
+   }
+  ]
+ }
+}
