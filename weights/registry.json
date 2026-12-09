@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/build_registry.py",
+  "default": "sentiment_bilstm",
+  "models": [
+    {
+      "id": "sentiment_bilstm",
+      "file": "weights/sentiment_bilstm.pt",
+      "bytes": 9646517,
+      "sha256": "256465a56ea56c63fb6a3059699ad06a41410ccea6052ffce3071a3f71ec289a",
+      "task": "binary sentiment (neg/pos)",
+      "architecture": "bilstm",
+      "params": 2410746,
+      "labels": [
+        "neg",
+        "pos"
+      ],
+      "max_len": 256,
+      "embed_dim": 100,
+      "attention": false,
+      "vocab": {
+        "path": "data/processed/vocab_word.json",
+        "size": 21742,
+        "min_freq": 3
+      },
+      "preprocessing": {
+        "tokenizer": "jieba word",
+        "truncation": "head (keep first max_len tokens)",
+        "padding": "post, id 0",
+        "max_len": 256
+      },
+      "provenance": {
+        "run": "runs/word_bilstm_w2v_s42",
+        "config": "runs/word_bilstm_w2v_s42/config.json",
+        "best_epoch": 2,
+        "frozen_on": "2026-11-27"
+      },
+      "metrics": {
+        "test_acc": 0.9346,
+        "test_macro_f1": 0.9346,
+        "n_test": 6254,
+        "dev_macro_f1": 0.9397
+      },
+      "role": "default demo model and report mainline",
+      "sidecar": "weights/sentiment_bilstm.config.json"
+    },
+    {
+      "id": "sentiment_bilstm_attn",
+      "file": "weights/sentiment_bilstm_attn.pt",
+      "bytes": 9648111,
+      "sha256": "6e3d380e2dd986e3d6bf62f25c56a8045667d0209c3558b80a4f9d3203e62402",
+      "task": "binary sentiment (neg/pos)",
+      "architecture": "bilstm",
+      "params": 2411003,
+      "labels": [
+        "neg",
+        "pos"
+      ],
+      "max_len": 256,
+      "embed_dim": 100,
+      "attention": true,
+      "vocab": {
+        "path": "data/processed/vocab_word.json",
+        "size": 21742,
+        "min_freq": 3
+      },
+      "preprocessing": {
+        "tokenizer": "jieba word",
+        "truncation": "head (keep first max_len tokens)",
+        "padding": "post, id 0",
+        "max_len": 256
+      },
+      "provenance": {
+        "run": "runs/bilstm_attn_s42",
+        "config": "runs/bilstm_attn_s42/config.json",
+        "best_epoch": 3,
+        "frozen_on": "2026-11-27"
+      },
+      "metrics": {
+        "test_acc": 0.9304,
+        "test_macro_f1": 0.9304,
+        "n_test": 6254,
+        "dev_macro_f1": 0.9392
+      },
+      "role": "attention weights for the evidence view",
+      "sidecar": "weights/sentiment_bilstm_attn.config.json"
+    }
+  ]
+}

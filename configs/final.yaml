@@ -1,0 +1,75 @@
+# Frozen mainline configuration (round 6, task 4).
+# Everything here describes the checkpoint weights/sentiment_bilstm.pt.
+# Reproduce with:  python scripts\run_all.py
+config_version: 1
+frozen_on: 2026-11-27
+
+model:
+  name: bilstm
+  num_classes: 2
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.2
+  pool: "concat(last_fwd, last_bwd, max_time)"   # -> (B, 4 * hidden_dim)
+  params: 2410746
+
+vocab:
+  mode: word
+  path: data/processed/vocab_word.json
+  size: 21742                      # <pad> + <unk> + 21740 word tokens
+  min_freq: 3
+  vocab_sha256_8: 06c983cf
+  oov_rate_dev: 0.0336
+  oov_rate_test: 0.0340
+
+embedding:
+  dim: 100
+  pretrained: data/processed/w2v_100d.txt
+  pretrained_sha256_8: 9f89758b
+  pretrained_vectors: 19983
+  coverage: 0.919              # 19983 / 21742; leftover single-char words keep N(0, 0.1) init
+  freeze: false
+
+train:
+  max_len: 256
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 15
+  patience: 3
+  amp: true
+  seed: 42
+  device: cuda
+  torch: 2.6.0+cu124
+
+checkpoint:
+  path: weights/sentiment_bilstm.pt
+  bytes: 9646517
+  sha256_16: 256465a56ea56c63
+  best_epoch: 2
+
+metrics:
+  dev_macro_f1: 0.9397
+  test_acc: 0.9346
+  test_macro_f1: 0.9346
+  n_test: 6254
+  confusion_matrix: [[2897, 197], [212, 2948]]
+  per_class_neg_f1: 0.9341
+  per_class_pos_f1: 0.9351
+  three_seed_test_mean_std: "0.9332 +/- 0.0012"
+  three_seed_dev_mean_std: "0.9402 +/- 0.0012"
+  tfidf_baseline_test_macro_f1: 0.9360
+  mcnemar_vs_baseline_p: 0.621884
+  bootstrap_delta_ci: [-0.0069, 0.0038]
+
+data:
+  train: data/processed/split_train.csv
+  dev: data/processed/split_dev.csv
+  test: data/processed/split_test.csv
+  sha256_8:
+    train: 68f9d380
+    dev: 52cfaa56
+    test: d356cbb0
+  split: "stratified 8:1:1 by label, seed=42"
+  counts: {train: 50026, dev: 6254, test: 6254}
+  label_balance_train: {neg: 24748, pos: 25278}

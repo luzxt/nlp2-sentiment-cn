@@ -1,0 +1,26 @@
+# --- data that must not be redistributed ---
+data/raw/
+data/processed/jd_*.csv
+
+# --- local, machine specific ---
+_tmp/
+_pylibs/
+_scratch/
+_release/
+env/
+logs/
+outputs/demo/*.csv
+*.lnk
+
+# --- run artifacts (weights are tracked in weights/ only) ---
+runs/*/best.pt
+runs/*/train.log
+results/tmp_*
+
+# --- python / os ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

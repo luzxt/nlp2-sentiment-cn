@@ -1,0 +1,147 @@
+{
+  "char_13": {
+    "best_C": 4,
+    "dev": {
+      "accuracy": 0.9434,
+      "macro_f1": 0.9434,
+      "per_class": {
+        "0": {
+          "precision": 0.936,
+          "recall": 0.9505,
+          "f1": 0.9432,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9508,
+          "recall": 0.9364,
+          "f1": 0.9436,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2941,
+          153
+        ],
+        [
+          201,
+          2959
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.936,
+      "macro_f1": 0.936,
+      "per_class": {
+        "0": {
+          "precision": 0.9348,
+          "recall": 0.936,
+          "f1": 0.9354,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9373,
+          "recall": 0.9361,
+          "f1": 0.9367,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2896,
+          198
+        ],
+        [
+          202,
+          2958
+        ]
+      ]
+    },
+    "dev_macro_f1_by_C": {
+      "1": 0.9394,
+      "2": 0.9423,
+      "4": 0.9434,
+      "8": 0.941
+    },
+    "n_features": 243241
+  },
+  "word_12": {
+    "best_C": 4,
+    "dev": {
+      "accuracy": 0.9396,
+      "macro_f1": 0.9396,
+      "per_class": {
+        "0": {
+          "precision": 0.9314,
+          "recall": 0.9476,
+          "f1": 0.9394,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9478,
+          "recall": 0.9316,
+          "f1": 0.9397,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2932,
+          162
+        ],
+        [
+          216,
+          2944
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.9359,
+      "macro_f1": 0.9359,
+      "per_class": {
+        "0": {
+          "precision": 0.9337,
+          "recall": 0.937,
+          "f1": 0.9353,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9381,
+          "recall": 0.9348,
+          "f1": 0.9364,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2899,
+          195
+        ],
+        [
+          206,
+          2954
+        ]
+      ]
+    },
+    "dev_macro_f1_by_C": {
+      "1": 0.9375,
+      "2": 0.9391,
+      "4": 0.9396,
+      "8": 0.9378
+    },
+    "n_features": 167316
+  },
+  "runtime_sec": {
+    "char_13": {
+      "vectorize_sec": 8.8,
+      "search_fit_sec": 7.7,
+      "total_sec": 17.1
+    },
+    "word_12": {
+      "vectorize_sec": 4.0,
+      "search_fit_sec": 3.6,
+      "total_sec": 8.0
+    },
+    "total": 36.7
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "artifact": "sentiment_bilstm",
+  "model": "bilstm",
+  "num_classes": 2,
+  "labels": [
+    "neg",
+    "pos"
+  ],
+  "max_len": 256,
+  "embed_dim": 100,
+  "attention": false,
+  "vocab": "word",
+  "vocab_file": "data/processed/vocab_word.json",
+  "vocab_size": 21742,
+  "preprocessing": {
+    "tokenizer": "jieba word",
+    "truncation": "head (keep first max_len tokens)",
+    "padding": "post, id 0",
+    "max_len": 256
+  },
+  "params": 2410746,
+  "run": "runs/word_bilstm_w2v_s42",
+  "sha256": "256465a56ea56c63fb6a3059699ad06a41410ccea6052ffce3071a3f71ec289a"
+}

@@ -1,0 +1,98 @@
+{
+  "model": "bilstm",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_len": 256,
+  "seed": 42,
+  "patience": 3,
+  "run_name": "abl_embed50_s42",
+  "amp": true,
+  "vocab": "word",
+  "pretrained": "data\\processed\\w2v_100d.txt",
+  "freeze_embed": false,
+  "infer": false,
+  "label_names": "neg,pos",
+  "label_col": "label",
+  "train_csv": null,
+  "dev_csv": null,
+  "test_csv": null,
+  "dataset": "main",
+  "attention": false,
+  "embed_dim": 50,
+  "class_weight": null,
+  "skip_compare": true,
+  "vocab_size": 21742,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "params": 1272446,
+  "best_epoch": 4,
+  "dev_macro_f1": 0.9383,
+  "total_sec": 58.8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2702,
+      "dev_acc": 0.9376,
+      "dev_macro_f1": 0.9376,
+      "lr": 0.001,
+      "epoch_sec": 6.6,
+      "best": 1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1844,
+      "dev_acc": 0.9332,
+      "dev_macro_f1": 0.9331,
+      "lr": 0.001,
+      "epoch_sec": 6.1,
+      "best": 0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1553,
+      "dev_acc": 0.9344,
+      "dev_macro_f1": 0.9344,
+      "lr": 0.001,
+      "epoch_sec": 6.1,
+      "best": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1335,
+      "dev_acc": 0.9383,
+      "dev_macro_f1": 0.9383,
+      "lr": 0.001,
+      "epoch_sec": 6.1,
+      "best": 1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1168,
+      "dev_acc": 0.9352,
+      "dev_macro_f1": 0.9352,
+      "lr": 0.001,
+      "epoch_sec": 6.1,
+      "best": 0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1046,
+      "dev_acc": 0.9328,
+      "dev_macro_f1": 0.9328,
+      "lr": 0.001,
+      "epoch_sec": 6.2,
+      "best": 0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0907,
+      "dev_acc": 0.9301,
+      "dev_macro_f1": 0.9301,
+      "lr": 0.001,
+      "epoch_sec": 6.1,
+      "best": 0
+    }
+  ]
+}

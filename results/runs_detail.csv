@@ -1,0 +1,10 @@
+run_name,model,vocab,pretrained,seed,best_epoch,dev_macroF1,dev_last3_mean,test_acc,test_macroF1,params,train_sec
+word_cnn_rand_s42,textcnn,word,none,42,2,0.9392,0.937,0.929,0.929,2937478,44.7
+word_cnn_rand_s43,textcnn,word,none,43,2,0.9346,0.9333,0.9279,0.9279,2937478,43.9
+word_cnn_rand_s44,textcnn,word,none,44,1,0.9372,0.9372,0.9234,0.9234,2937478,40.4
+word_cnn_w2v_s42,textcnn,word,w2v_100d.txt,42,3,0.9392,0.9363,0.9332,0.9332,2295102,49.6
+word_cnn_w2v_s43,textcnn,word,w2v_100d.txt,43,2,0.9373,0.9362,0.9324,0.9324,2295102,44.8
+word_cnn_w2v_s44,textcnn,word,w2v_100d.txt,44,2,0.9372,0.9347,0.933,0.933,2295102,45.2
+word_bilstm_w2v_s42,bilstm,word,w2v_100d.txt,42,2,0.9397,0.9341,0.9346,0.9346,2410746,47.6
+word_bilstm_w2v_s43,bilstm,word,w2v_100d.txt,43,2,0.9416,0.9397,0.9325,0.9325,2410746,48.0
+word_bilstm_w2v_s44,bilstm,word,w2v_100d.txt,44,3,0.9394,0.9376,0.9325,0.9325,2410746,54.1

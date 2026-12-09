@@ -1,0 +1,17 @@
+run_name,model,vocab,pretrained,seed,best_epoch,dev_macroF1,dev_last3_mean,test_acc,test_macroF1,params,train_sec,dataset
+word_cnn_rand,textcnn,word,none,42,2,0.9392,0.937,0.929,0.929,2937478,46.7,main
+word_cnn_w2v,textcnn,word,w2v_100d.txt,42,3,0.9392,0.9363,0.9332,0.9332,2295102,51.5,main
+word_bilstm_w2v,bilstm,word,w2v_100d.txt,42,2,0.9397,0.9341,0.9346,0.9346,2410746,48.7,main
+word_cnn_rand_s42,textcnn,word,none,42,2,0.9392,0.937,0.929,0.929,2937478,44.7,main
+word_cnn_w2v_s42,textcnn,word,w2v_100d.txt,42,3,0.9392,0.9363,0.9332,0.9332,2295102,49.6,main
+word_bilstm_w2v_s42,bilstm,word,w2v_100d.txt,42,2,0.9397,0.9341,0.9346,0.9346,2410746,47.6,main
+word_cnn_rand_s43,textcnn,word,none,43,2,0.9346,0.9333,0.9279,0.9279,2937478,43.9,main
+word_cnn_w2v_s43,textcnn,word,w2v_100d.txt,43,2,0.9373,0.9362,0.9324,0.9324,2295102,44.8,main
+word_bilstm_w2v_s43,bilstm,word,w2v_100d.txt,43,2,0.9416,0.9397,0.9325,0.9325,2410746,48.0,main
+word_cnn_rand_s44,textcnn,word,none,44,1,0.9372,0.9372,0.9234,0.9234,2937478,40.4,main
+word_cnn_w2v_s44,textcnn,word,w2v_100d.txt,44,2,0.9372,0.9347,0.933,0.933,2295102,45.2,main
+word_bilstm_w2v_s44,bilstm,word,w2v_100d.txt,44,3,0.9394,0.9376,0.9325,0.9325,2410746,54.1,main
+jd_bilstm_3c,bilstm,word,none,42,2,0.582,0.5637,0.8412,0.5895,2955907,47.6,jd_3class
+bilstm_attn_s42,bilstm,word,w2v_100d.txt,42,3,0.9392,0.9369,0.9304,0.9304,2411003,62.5,main
+bilstm_attn_s43,bilstm,word,w2v_100d.txt,43,2,0.9381,0.9377,0.9367,0.9367,2411003,154.0,main
+jd_bilstm_3c_weighted,bilstm,word,none,42,2,0.5874,0.5772,0.7545,0.5832,2955907,49.7,jd_3class_weighted

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/build_manifest.py",
+  "seed": 42,
+  "split_ratio": {
+    "train": 0.8,
+    "dev": 0.1,
+    "test": 0.1
+  },
+  "max_len": 256,
+  "files": [
+    {
+      "path": "data/processed/split_train.csv",
+      "role": "main train split (80%)",
+      "source": "online_shopping_10_cats",
+      "bytes": 8672406,
+      "sha256": "68f9d3808952382825d9401f81c73e718a5eee131ab913983075d2dd827cbf4f",
+      "rows": 50026,
+      "columns": [
+        "source",
+        "text",
+        "label"
+      ],
+      "labels": {
+        "0": 24748,
+        "1": 25278
+      }
+    },
+    {
+      "path": "data/processed/split_dev.csv",
+      "role": "main dev split (10%, model selection)",
+      "source": "online_shopping_10_cats",
+      "bytes": 1089587,
+      "sha256": "52cfaa56b9c76e665e05a16f9e97f644da0b6866ae6527cf6e25c5f06587e544",
+      "rows": 6254,
+      "columns": [
+        "source",
+        "text",
+        "label"
+      ],
+      "labels": {
+        "0": 3094,
+        "1": 3160
+      }
+    },
+    {
+      "path": "data/processed/split_test.csv",
+      "role": "main test split (10%, evaluated once per model)",
+      "source": "online_shopping_10_cats",
+      "bytes": 1079762,
+      "sha256": "d356cbb003cf190f6add70faad74a5132d956d37c7b02cfd4d6105545a5f9294",
+      "rows": 6254,
+      "columns": [
+        "source",
+        "text",
+        "label"
+      ],
+      "labels": {
+        "0": 3094,
+        "1": 3160
+      }
+    },
+    {
+      "path": "data/processed/cross_heldout_waimai.csv",
+      "role": "cross-domain test",
+      "source": "waimai_10k",
+      "bytes": 977730,
+      "sha256": "466d6e747a4b9ea0d01620214e20b185a2c17b6b9e5ed4b22ea56653646ccae3",
+      "rows": 11907,
+      "columns": [
+        "source",
+        "text",
+        "label"
+      ],
+      "labels": {
+        "0": 7944,
+        "1": 3963
+      }
+    },
+    {
+      "path": "data/processed/cross_heldout_chsenticorp.csv",
+      "role": "near-domain test (train overlap removed)",
+      "source": "ChnSentiCorp_htl_all",
+      "bytes": 923163,
+      "sha256": "f6dcf29a20509e9dc39fdc1df23b50d7cba4217331eada5861f6ad36fa56998a",
+      "rows": 2261,
+      "columns": [
+        "source",
+        "text",
+        "label"
+      ],
+      "labels": {
+        "0": 748,
+        "1": 1513
+      }
+    },
+    {
+      "path": "data/processed/vocab_char.json",
+      "role": "character vocabulary",
+      "source": "built from split_train.csv",
+      "bytes": 51028,
+      "sha256": "fe5f4317b3f5a120c19abd91aef8598f46a1e3bc4d5336eb47623cd1fcfff0c6"
+    },
+    {
+      "path": "data/processed/vocab_word.json",
+      "role": "word vocabulary (jieba, min_freq=3)",
+      "source": "built from split_train.csv",
+      "bytes": 428431,
+      "sha256": "06c983cfc4cadb5991d1b7083291dfbb35a2ef2d8f94870bdcf87a5a60f62d83"
+    },
+    {
+      "path": "data/processed/vocab_word_jd.json",
+      "role": "word vocabulary for the JD 3-class task",
+      "source": "built from jd_train.csv",
+      "bytes": 415017,
+      "sha256": "e2cf364f30a7f1b8642b11a5bb884d366b62f7839e3dfa2da7bb3795c3541c92"
+    },
+    {
+      "path": "data/processed/w2v_100d.txt",
+      "role": "100-d word2vec, words with len>=2",
+      "source": "trained on split_train.csv only",
+      "bytes": 19168466,
+      "sha256": "9f89758b1784f55a62408f05cab48498f0b9cee38bb0e717dfb44cd7ec3aa147"
+    },
+    {
+      "path": "data/processed/stats.json",
+      "role": "cleaning / dedup / split statistics",
+      "source": "scripts/prepare_data.py",
+      "bytes": 12340,
+      "sha256": "36eadbc17c4ab1dccd444e4db64194f5223ee1a48f48978cd046d8177c9d517b"
+    }
+  ],
+  "not_shipped": [
+    {
+      "path": "data/processed/jd_train.csv",
+      "source": "JD_review",
+      "reason": "course-only licence; not redistributed"
+    },
+    {
+      "path": "data/processed/jd_dev.csv",
+      "source": "JD_review",
+      "reason": "course-only licence; not redistributed"
+    },
+    {
+      "path": "data/processed/jd_test.csv",
+      "source": "JD_review",
+      "reason": "course-only licence; not redistributed"
+    }
+  ],
+  "not_shipped_present_locally": false,
+  "checks": {
+    "split_overlap": {
+      "train_dev": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "train_test": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "dev_test": {
+        "count": 0,
+        "rate": 0.0
+      }
+    },
+    "chsenticorp_vs_train": {
+      "count": 5503,
+      "rate": 0.708784
+    },
+    "waimai_vs_train": {
+      "count": 22,
+      "rate": 0.001844
+    },
+    "cross_heldout": {
+      "chsenticorp": {
+        "file": "cross_heldout_chsenticorp.csv",
+        "rows": 2261,
+        "overlap_with_train": 0
+      },
+      "waimai": {
+        "file": "cross_heldout_waimai.csv",
+        "rows": 11907,
+        "overlap_with_train": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+config,model,dev_macroF1_mean,dev_macroF1_std,test_acc_mean,test_acc_std,test_macroF1_mean,test_macroF1_std,n_seeds
+word_cnn_rand,textcnn,0.937,0.0023,0.9268,0.003,0.9268,0.003,3
+word_cnn_w2v,textcnn,0.9379,0.0011,0.9329,0.0004,0.9329,0.0004,3
+word_bilstm_w2v,bilstm,0.9402,0.0012,0.9332,0.0012,0.9332,0.0012,3

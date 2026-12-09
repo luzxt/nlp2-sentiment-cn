@@ -1,0 +1,69 @@
+{
+  "model": "textcnn",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_len": 256,
+  "seed": 44,
+  "patience": 3,
+  "run_name": "word_cnn_w2v_s44",
+  "amp": true,
+  "vocab": "word",
+  "pretrained": "data\\processed\\w2v_100d.txt",
+  "freeze_embed": false,
+  "vocab_size": 21742,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "params": 2295102,
+  "best_epoch": 2,
+  "dev_macro_f1": 0.9372,
+  "total_sec": 45.2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2872,
+      "dev_acc": 0.9322,
+      "dev_macro_f1": 0.9322,
+      "lr": 0.001,
+      "epoch_sec": 7.5,
+      "best": 1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2008,
+      "dev_acc": 0.9372,
+      "dev_macro_f1": 0.9372,
+      "lr": 0.001,
+      "epoch_sec": 5.7,
+      "best": 1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1666,
+      "dev_acc": 0.9372,
+      "dev_macro_f1": 0.9371,
+      "lr": 0.001,
+      "epoch_sec": 5.4,
+      "best": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1439,
+      "dev_acc": 0.9367,
+      "dev_macro_f1": 0.9367,
+      "lr": 0.001,
+      "epoch_sec": 5.5,
+      "best": 0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1239,
+      "dev_acc": 0.9332,
+      "dev_macro_f1": 0.9332,
+      "lr": 0.001,
+      "epoch_sec": 5.3,
+      "best": 0
+    }
+  ]
+}

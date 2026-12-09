@@ -1,0 +1,6 @@
+config,changed_factor,dev_macroF1,test_macroF1,delta_vs_full,params,train_sec
+full (word_bilstm_w2v_s42),none (reference),0.9397,0.9346,0.0,2410746,47.6
+bilstm_attn_s42,attention (additive pooling replaces max-pool),0.9392,0.9304,-0.0042,2411003,62.5
+abl_nopretrained_s42,no_pretrained (random embedding init),0.9328,0.9286,-0.006,3048194,41.1
+abl_embed50_s42,"small_embed (embed_dim 50, vectors truncated)",0.9383,0.9303,-0.0043,1272446,58.8
+abl_len64_s42,short_maxlen (max_len 64),0.9388,0.9349,0.0003,2410746,45.1

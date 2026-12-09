@@ -1,0 +1,451 @@
+{
+  "generated_by": "scripts/cross_eval.py",
+  "checkpoint": "weights/sentiment_bilstm.pt",
+  "tfidf": {
+    "view": "char_13",
+    "C": 4,
+    "args": {
+      "analyzer": "char",
+      "ngram_range": [
+        1,
+        3
+      ],
+      "min_df": 3,
+      "max_features": 300000,
+      "sublinear_tf": true,
+      "norm": "l2"
+    }
+  },
+  "bucket_rules": [
+    "<20",
+    "20-49",
+    "50-99",
+    ">=100"
+  ],
+  "min_bucket_n": 100,
+  "in_domain": {
+    "bilstm": {
+      "n": 6254,
+      "acc": 0.9346,
+      "macro_f1": 0.9346,
+      "per_class": {
+        "0": {
+          "precision": 0.9318,
+          "recall": 0.9363,
+          "f1": 0.9341,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9374,
+          "recall": 0.9329,
+          "f1": 0.9351,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2897,
+          197
+        ],
+        [
+          212,
+          2948
+        ]
+      ],
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 1408,
+          "share": 0.2251,
+          "macro_f1": 0.9426,
+          "acc": 0.9439
+        },
+        {
+          "bucket": "20-49",
+          "n": 2756,
+          "share": 0.4407,
+          "macro_f1": 0.9404,
+          "acc": 0.9405
+        },
+        {
+          "bucket": "50-99",
+          "n": 1194,
+          "share": 0.1909,
+          "macro_f1": 0.9211,
+          "acc": 0.9213
+        },
+        {
+          "bucket": ">=100",
+          "n": 896,
+          "share": 0.1433,
+          "macro_f1": 0.9157,
+          "acc": 0.9196
+        }
+      ]
+    },
+    "tfidf": {
+      "n": 6254,
+      "acc": 0.936,
+      "macro_f1": 0.936,
+      "per_class": {
+        "0": {
+          "precision": 0.9348,
+          "recall": 0.936,
+          "f1": 0.9354,
+          "support": 3094
+        },
+        "1": {
+          "precision": 0.9373,
+          "recall": 0.9361,
+          "f1": 0.9367,
+          "support": 3160
+        }
+      },
+      "confusion_matrix": [
+        [
+          2896,
+          198
+        ],
+        [
+          202,
+          2958
+        ]
+      ],
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 1408,
+          "share": 0.2251,
+          "macro_f1": 0.9462,
+          "acc": 0.9474
+        },
+        {
+          "bucket": "20-49",
+          "n": 2756,
+          "share": 0.4407,
+          "macro_f1": 0.94,
+          "acc": 0.9401
+        },
+        {
+          "bucket": "50-99",
+          "n": 1194,
+          "share": 0.1909,
+          "macro_f1": 0.9195,
+          "acc": 0.9196
+        },
+        {
+          "bucket": ">=100",
+          "n": 896,
+          "share": 0.1433,
+          "macro_f1": 0.9235,
+          "acc": 0.9275
+        }
+      ]
+    }
+  },
+  "cross": [
+    {
+      "n": 11907,
+      "acc": 0.8536,
+      "macro_f1": 0.8406,
+      "per_class": {
+        "0": {
+          "precision": 0.921,
+          "recall": 0.8539,
+          "f1": 0.8861,
+          "support": 7944
+        },
+        "1": {
+          "precision": 0.7444,
+          "recall": 0.8531,
+          "f1": 0.7951,
+          "support": 3963
+        }
+      },
+      "confusion_matrix": [
+        [
+          6783,
+          1161
+        ],
+        [
+          582,
+          3381
+        ]
+      ],
+      "model": "bilstm",
+      "domain": "waimai",
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 6728,
+          "share": 0.565,
+          "macro_f1": 0.8472,
+          "acc": 0.8491
+        },
+        {
+          "bucket": "20-49",
+          "n": 3939,
+          "share": 0.3308,
+          "macro_f1": 0.8129,
+          "acc": 0.8482
+        },
+        {
+          "bucket": "50-99",
+          "n": 1004,
+          "share": 0.0843,
+          "macro_f1": 0.763,
+          "acc": 0.8924
+        },
+        {
+          "bucket": ">=100",
+          "n": 236,
+          "share": 0.0198,
+          "macro_f1": 0.6852,
+          "acc": 0.9068
+        }
+      ],
+      "delta_vs_in_domain": -0.094
+    },
+    {
+      "n": 11907,
+      "acc": 0.8558,
+      "macro_f1": 0.8418,
+      "per_class": {
+        "0": {
+          "precision": 0.915,
+          "recall": 0.8642,
+          "f1": 0.8888,
+          "support": 7944
+        },
+        "1": {
+          "precision": 0.755,
+          "recall": 0.839,
+          "f1": 0.7948,
+          "support": 3963
+        }
+      },
+      "confusion_matrix": [
+        [
+          6865,
+          1079
+        ],
+        [
+          638,
+          3325
+        ]
+      ],
+      "model": "tfidf",
+      "domain": "waimai",
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 6728,
+          "share": 0.565,
+          "macro_f1": 0.8466,
+          "acc": 0.8488
+        },
+        {
+          "bucket": "20-49",
+          "n": 3939,
+          "share": 0.3308,
+          "macro_f1": 0.8119,
+          "acc": 0.8495
+        },
+        {
+          "bucket": "50-99",
+          "n": 1004,
+          "share": 0.0843,
+          "macro_f1": 0.7934,
+          "acc": 0.9133
+        },
+        {
+          "bucket": ">=100",
+          "n": 236,
+          "share": 0.0198,
+          "macro_f1": 0.6648,
+          "acc": 0.9153
+        }
+      ],
+      "delta_vs_in_domain": -0.0942
+    },
+    {
+      "n": 2261,
+      "acc": 0.789,
+      "macro_f1": 0.7742,
+      "per_class": {
+        "0": {
+          "precision": 0.6452,
+          "recall": 0.8048,
+          "f1": 0.7162,
+          "support": 748
+        },
+        "1": {
+          "precision": 0.8901,
+          "recall": 0.7812,
+          "f1": 0.8321,
+          "support": 1513
+        }
+      },
+      "confusion_matrix": [
+        [
+          602,
+          146
+        ],
+        [
+          331,
+          1182
+        ]
+      ],
+      "model": "bilstm",
+      "domain": "chsenticorp",
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 30,
+          "share": 0.0133,
+          "macro_f1": null,
+          "acc": null,
+          "note": "n < 100, F1 not reported"
+        },
+        {
+          "bucket": "20-49",
+          "n": 599,
+          "share": 0.2649,
+          "macro_f1": 0.7034,
+          "acc": 0.7412
+        },
+        {
+          "bucket": "50-99",
+          "n": 622,
+          "share": 0.2751,
+          "macro_f1": 0.7515,
+          "acc": 0.7894
+        },
+        {
+          "bucket": ">=100",
+          "n": 1010,
+          "share": 0.4467,
+          "macro_f1": 0.8204,
+          "acc": 0.8228
+        }
+      ],
+      "delta_vs_in_domain": -0.1604
+    },
+    {
+      "n": 2261,
+      "acc": 0.7833,
+      "macro_f1": 0.7636,
+      "per_class": {
+        "0": {
+          "precision": 0.65,
+          "recall": 0.7473,
+          "f1": 0.6953,
+          "support": 748
+        },
+        "1": {
+          "precision": 0.8651,
+          "recall": 0.8011,
+          "f1": 0.8318,
+          "support": 1513
+        }
+      },
+      "confusion_matrix": [
+        [
+          559,
+          189
+        ],
+        [
+          301,
+          1212
+        ]
+      ],
+      "model": "tfidf",
+      "domain": "chsenticorp",
+      "buckets": [
+        {
+          "bucket": "<20",
+          "n": 30,
+          "share": 0.0133,
+          "macro_f1": null,
+          "acc": null,
+          "note": "n < 100, F1 not reported"
+        },
+        {
+          "bucket": "20-49",
+          "n": 599,
+          "share": 0.2649,
+          "macro_f1": 0.7333,
+          "acc": 0.7713
+        },
+        {
+          "bucket": "50-99",
+          "n": 622,
+          "share": 0.2751,
+          "macro_f1": 0.763,
+          "acc": 0.8006
+        },
+        {
+          "bucket": ">=100",
+          "n": 1010,
+          "share": 0.4467,
+          "macro_f1": 0.7787,
+          "acc": 0.7851
+        }
+      ],
+      "delta_vs_in_domain": -0.1724
+    }
+  ],
+  "jd3class": {
+    "run": "jd_bilstm_3c",
+    "n": 6940,
+    "acc": 0.8412,
+    "macro_f1": 0.5895,
+    "per_class": {
+      "0": {
+        "precision": 0.592,
+        "recall": 0.5778,
+        "f1": 0.5848,
+        "support": 540
+      },
+      "1": {
+        "precision": 0.4137,
+        "recall": 0.1911,
+        "f1": 0.2615,
+        "support": 790
+      },
+      "2": {
+        "precision": 0.8887,
+        "recall": 0.9581,
+        "f1": 0.9221,
+        "support": 5610
+      }
+    },
+    "confusion_matrix": [
+      [
+        312,
+        66,
+        162
+      ],
+      [
+        128,
+        151,
+        511
+      ],
+      [
+        87,
+        148,
+        5375
+      ]
+    ],
+    "label_names": [
+      "neg",
+      "neu",
+      "pos"
+    ],
+    "best_epoch": 2,
+    "dev_macro_f1": 0.582,
+    "all_pos_baseline_acc": 0.8084,
+    "all_pos_baseline_macro_f1": 0.298
+  },
+  "runtime_sec": 18.8
+}

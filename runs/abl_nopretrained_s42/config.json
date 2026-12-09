@@ -1,0 +1,71 @@
+{
+  "model": "bilstm",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_len": 256,
+  "seed": 42,
+  "patience": 3,
+  "run_name": "abl_nopretrained_s42",
+  "amp": true,
+  "vocab": "word",
+  "pretrained": null,
+  "freeze_embed": false,
+  "infer": false,
+  "label_names": "neg,pos",
+  "label_col": "label",
+  "train_csv": null,
+  "dev_csv": null,
+  "test_csv": null,
+  "dataset": "main",
+  "attention": false,
+  "embed_dim": null,
+  "class_weight": null,
+  "skip_compare": true,
+  "vocab_size": 21742,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "params": 3048194,
+  "best_epoch": 1,
+  "dev_macro_f1": 0.9328,
+  "total_sec": 41.1,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2692,
+      "dev_acc": 0.9328,
+      "dev_macro_f1": 0.9328,
+      "lr": 0.001,
+      "epoch_sec": 6.9,
+      "best": 1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1648,
+      "dev_acc": 0.9287,
+      "dev_macro_f1": 0.9287,
+      "lr": 0.001,
+      "epoch_sec": 6.5,
+      "best": 0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1295,
+      "dev_acc": 0.9284,
+      "dev_macro_f1": 0.9283,
+      "lr": 0.001,
+      "epoch_sec": 6.5,
+      "best": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.105,
+      "dev_acc": 0.9295,
+      "dev_macro_f1": 0.9295,
+      "lr": 0.001,
+      "epoch_sec": 6.5,
+      "best": 0
+    }
+  ]
+}

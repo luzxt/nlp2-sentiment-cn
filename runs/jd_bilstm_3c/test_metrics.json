@@ -1,0 +1,52 @@
+{
+  "run_name": "jd_bilstm_3c",
+  "model": "bilstm",
+  "best_epoch": 2,
+  "dev_macro_f1": 0.582,
+  "acc": 0.8412,
+  "macro_f1": 0.5895,
+  "n": 6940,
+  "per_class": {
+    "0": {
+      "precision": 0.592,
+      "recall": 0.5778,
+      "f1": 0.5848,
+      "support": 540
+    },
+    "1": {
+      "precision": 0.4137,
+      "recall": 0.1911,
+      "f1": 0.2615,
+      "support": 790
+    },
+    "2": {
+      "precision": 0.8887,
+      "recall": 0.9581,
+      "f1": 0.9221,
+      "support": 5610
+    }
+  },
+  "confusion_matrix": [
+    [
+      312,
+      66,
+      162
+    ],
+    [
+      128,
+      151,
+      511
+    ],
+    [
+      87,
+      148,
+      5375
+    ]
+  ],
+  "label_names": [
+    "neg",
+    "neu",
+    "pos"
+  ],
+  "dataset": "jd_3class"
+}

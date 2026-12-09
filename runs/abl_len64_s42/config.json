@@ -1,0 +1,80 @@
+{
+  "model": "bilstm",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_len": 64,
+  "seed": 42,
+  "patience": 3,
+  "run_name": "abl_len64_s42",
+  "amp": true,
+  "vocab": "word",
+  "pretrained": "data\\processed\\w2v_100d.txt",
+  "freeze_embed": false,
+  "infer": false,
+  "label_names": "neg,pos",
+  "label_col": "label",
+  "train_csv": null,
+  "dev_csv": null,
+  "test_csv": null,
+  "dataset": "main",
+  "attention": false,
+  "embed_dim": null,
+  "class_weight": null,
+  "skip_compare": true,
+  "vocab_size": 21742,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "params": 2410746,
+  "best_epoch": 2,
+  "dev_macro_f1": 0.9388,
+  "total_sec": 45.1,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2496,
+      "dev_acc": 0.934,
+      "dev_macro_f1": 0.9339,
+      "lr": 0.001,
+      "epoch_sec": 6.2,
+      "best": 1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1756,
+      "dev_acc": 0.9388,
+      "dev_macro_f1": 0.9388,
+      "lr": 0.001,
+      "epoch_sec": 5.8,
+      "best": 1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1439,
+      "dev_acc": 0.9263,
+      "dev_macro_f1": 0.9262,
+      "lr": 0.001,
+      "epoch_sec": 5.9,
+      "best": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1203,
+      "dev_acc": 0.933,
+      "dev_macro_f1": 0.933,
+      "lr": 0.001,
+      "epoch_sec": 5.9,
+      "best": 0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.101,
+      "dev_acc": 0.9344,
+      "dev_macro_f1": 0.9344,
+      "lr": 0.001,
+      "epoch_sec": 5.9,
+      "best": 0
+    }
+  ]
+}

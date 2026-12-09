@@ -1,0 +1,38 @@
+{
+  "run_name": "bilstm_attn_s42",
+  "model": "bilstm",
+  "best_epoch": 3,
+  "dev_macro_f1": 0.9392,
+  "acc": 0.9304,
+  "macro_f1": 0.9304,
+  "n": 6254,
+  "per_class": {
+    "0": {
+      "precision": 0.9182,
+      "recall": 0.9434,
+      "f1": 0.9307,
+      "support": 3094
+    },
+    "1": {
+      "precision": 0.9431,
+      "recall": 0.9177,
+      "f1": 0.9302,
+      "support": 3160
+    }
+  },
+  "confusion_matrix": [
+    [
+      2919,
+      175
+    ],
+    [
+      260,
+      2900
+    ]
+  ],
+  "label_names": [
+    "neg",
+    "pos"
+  ],
+  "dataset": "main"
+}

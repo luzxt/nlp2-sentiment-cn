@@ -1,0 +1,69 @@
+{
+  "model": "textcnn",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_len": 256,
+  "seed": 43,
+  "patience": 3,
+  "run_name": "word_cnn_rand_s43",
+  "amp": true,
+  "vocab": "word",
+  "pretrained": null,
+  "freeze_embed": false,
+  "vocab_size": 21742,
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "params": 2937478,
+  "best_epoch": 2,
+  "dev_macro_f1": 0.9346,
+  "total_sec": 43.9,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3158,
+      "dev_acc": 0.932,
+      "dev_macro_f1": 0.932,
+      "lr": 0.001,
+      "epoch_sec": 7.5,
+      "best": 1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1819,
+      "dev_acc": 0.9346,
+      "dev_macro_f1": 0.9346,
+      "lr": 0.001,
+      "epoch_sec": 5.6,
+      "best": 1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1369,
+      "dev_acc": 0.9319,
+      "dev_macro_f1": 0.9319,
+      "lr": 0.001,
+      "epoch_sec": 5.4,
+      "best": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1021,
+      "dev_acc": 0.9263,
+      "dev_macro_f1": 0.9263,
+      "lr": 0.001,
+      "epoch_sec": 5.4,
+      "best": 0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0755,
+      "dev_acc": 0.9228,
+      "dev_macro_f1": 0.9228,
+      "lr": 0.001,
+      "epoch_sec": 5.4,
+      "best": 0
+    }
+  ]
+}
