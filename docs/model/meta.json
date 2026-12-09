@@ -1,0 +1,106 @@
+{
+ "model": "textcnn",
+ "variant": "char",
+ "vocab_size": 3959,
+ "embed_dim": 128,
+ "num_filters": 100,
+ "kernels": [
+  3,
+  4,
+  5
+ ],
+ "num_classes": 2,
+ "max_len": 256,
+ "pad_id": 0,
+ "unk_id": 1,
+ "dropout": "disabled at inference",
+ "layout": [
+  {
+   "name": "embedding.weight",
+   "shape": [
+    3959,
+    128
+   ],
+   "floats": 506752
+  },
+  {
+   "name": "convs.0.weight",
+   "shape": [
+    100,
+    128,
+    3
+   ],
+   "floats": 38400
+  },
+  {
+   "name": "convs.0.bias",
+   "shape": [
+    100
+   ],
+   "floats": 100
+  },
+  {
+   "name": "convs.1.weight",
+   "shape": [
+    100,
+    128,
+    4
+   ],
+   "floats": 51200
+  },
+  {
+   "name": "convs.1.bias",
+   "shape": [
+    100
+   ],
+   "floats": 100
+  },
+  {
+   "name": "convs.2.weight",
+   "shape": [
+    100,
+    128,
+    5
+   ],
+   "floats": 64000
+  },
+  {
+   "name": "convs.2.bias",
+   "shape": [
+    100
+   ],
+   "floats": 100
+  },
+  {
+   "name": "fc.weight",
+   "shape": [
+    2,
+    300
+   ],
+   "floats": 600
+  },
+  {
+   "name": "fc.bias",
+   "shape": [
+    2
+   ],
+   "floats": 2
+  }
+ ],
+ "test_acc": 0.9258,
+ "test_macro_f1": 0.9258,
+ "test_n": 6254,
+ "confusion_matrix": [
+  [
+   2863,
+   231
+  ],
+  [
+   233,
+   2927
+  ]
+ ],
+ "weights_sha256": "",
+ "source_run": "runs/textcnn_char_s42",
+ "bytes": 2645016
+}

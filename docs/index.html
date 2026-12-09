@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情感分析工作台 · 浏览器版</title>
+<meta name="description" content="中文电商评论情感分析：字符级 TextCNN 在浏览器里直接推理，无需服务器。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="tag">课程项目 · 中文电商评论</span>
+      <h1>情感分析工作台</h1>
+      <p class="lede">输入一句评论，模型在这个页面里当场给出判断。整页只有静态文件，打开即用，不需要装任何东西。</p>
+    </div>
+    <div class="top-links">
+      <a class="ghost" href="https://github.com/luzxt/nlp2-sentiment-cn">仓库源码</a>
+      <a class="ghost" href="https://github.com/luzxt/nlp2-sentiment-cn/blob/main/reports/report.md">实验报告</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>输入一条评论</h2>
+      <p class="hint">中文，一句话或一小段都行，最多读 256 个字。</p>
+      <label for="text" class="small" style="display:block;margin-bottom:8px">评论内容</label>
+      <textarea id="text" placeholder="例如：包装很严实，物流也快，就是容量比想象中小一点"></textarea>
+      <div class="row">
+        <button class="primary" id="judge" type="button">判断</button>
+        <button class="secondary" id="clear" type="button">清空</button>
+      </div>
+      <p class="meta">按 Ctrl+Enter 也能判断。<span id="timing" class="loading">正在加载模型…</span></p>
+      <h2 style="margin-top:26px;font-size:17px">没有想法？点一个试试</h2>
+      <div class="chips" id="examples"></div>
+    </section>
+
+    <section class="card">
+      <h2>判断结果</h2>
+      <p class="hint">红黄绿刻度上的指针，越靠右越像好评。</p>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer class="below">
+    <section class="card">
+      <h2>这个页面用的是什么模型</h2>
+      <p class="hint">字符级 TextCNN：单字进、卷积抽特征、全连接出两类的概率。</p>
+      <dl class="kv">
+        <dt>结构</dt><dd>Embedding(128) → Conv1d(k=3/4/5, 100 个卷积核) → 全局最大池化 → 全连接</dd>
+        <dt>参数量</dt><dd>661,254</dd>
+        <dt>词表</dt><dd>3,959 个字（含标点与空格）</dd>
+        <dt>训练数据</dt><dd>10 类商品评论 50,026 条</dd>
+        <dt>测试集</dt><dd>6,254 条 · 准确率 0.9258 · 综合 F1 0.9258</dd>
+      </dl>
+      <p class="note">权重与词表从训练好的 PyTorch 检查点导出，推理用纯 JavaScript 重写，数值与 PyTorch 对齐到小数点后 4 位。</p>
+    </section>
+    <section class="card">
+      <h2>为什么是静态页面</h2>
+      <p class="hint">这样别人点开链接就能用，不用装 Python、不用起服务。</p>
+      <p class="note">
+        GitHub Pages 只能放静态文件，跑不了 Python 服务，所以完整的工作台（数据管理、模型配置、本机训练、模型管理、结果评估）留在仓库里，
+        用 <code>python app.py</code> 在本机打开。这个页面是它的“只读试用版”：模型权重的 2.6 MB 一次性下载，之后每条判断都在你自己的浏览器里算完，不联网、不上传评论。
+      </p>
+      <p class="note">局限：这里用的是字符级模型（测试准确率 0.9258），主线词级 BiLSTM+注意力是 0.9346；两者判断相近，但阈值附近会有出入。</p>
+    </section>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

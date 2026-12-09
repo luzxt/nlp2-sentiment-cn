@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>selftest</title></head><body>
+<pre id="out">pending</pre>
+<script src="app.js"></script>
+<script>
+var TEXTS = ["质量很好，下次还会买","包装很严实，物流也快，就是容量比想象中小一点","质量差，用两天就坏了","客服态度太敷衍了，退货还推来推去","还行吧，一般般，凑合用","这个价位不能要求太多，凑合看看"];
+window.addEventListener("load", function () {
+  var tries = 0;
+  var timer = setInterval(function () {
+    if (window.__sentiment && window.__sentiment.ready()) {
+      clearInterval(timer);
+      var out = TEXTS.map(function (t) { var r = window.__sentiment.forward(t); return { text: t, probs: [Number(r.probs[0].toFixed(6)), Number(r.probs[1].toFixed(6))] }; });
+      document.getElementById("out").textContent = "RESULT " + JSON.stringify(out);
+    } else if (++tries > 200) { clearInterval(timer); document.getElementById("out").textContent = "TIMEOUT"; }
+  }, 100);
+});
+</script></body></html>
